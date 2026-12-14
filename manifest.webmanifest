@@ -1,0 +1,1 @@
+{"name": "서울, 역사의 현장을 걷다", "short_name": "인문학캠프", "start_url": "./", "scope": "./", "display": "standalone", "theme_color": "#203c43", "background_color": "#f8f5ee", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
