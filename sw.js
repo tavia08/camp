@@ -1,16 +1,16 @@
-/* V62: offline shell and optional per-course reference media. No student records or external sites are cached. */
-importScripts('data/offlinePacks.js?v=62');
-const VERSION='v62';
+/* V63: offline shell and optional per-course reference media. No student records or external sites are cached. */
+importScripts('data/offlinePacks.js?v=63');
+const VERSION='v63';
 const SCOPE=self.registration.scope;
 const PREFIX='humanities-camp:'+SCOPE+':';
 const CACHE=PREFIX+VERSION;
 const url=path=>new URL(path,SCOPE).href;
 const CORE=[
  'index.html','credits.html','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png',
- 'css/app.css?v=62','js/recovery.js?v=62','data/photos.js?v=62','data/history.js?v=62',
- 'data/discovery.js?v=62','data/advancedStories.js?v=62','data/bookPoints.js?v=62','data/pointGuides.js?v=62',
- 'js/discovery.js?v=62','data/palaceMaps.js?v=62','js/palaceMap.js?v=62','js/placeMenu.js?v=62',
- 'data/offlinePacks.js?v=62','js/offline.js?v=62','js/app.js?v=62'
+ 'css/app.css?v=63','js/recovery.js?v=63','data/photos.js?v=63','data/history.js?v=63',
+ 'data/discovery.js?v=63','data/advancedStories.js?v=63','data/bookPoints.js?v=63','data/pointGuides.js?v=63',
+ 'js/discovery.js?v=63','data/palaceMaps.js?v=63','js/palaceMap.js?v=63','js/placeMenu.js?v=63',
+ 'data/offlinePacks.js?v=63','js/offline.js?v=63','js/app.js?v=63'
 ];
 const allowed=new Set([...CORE,...offlinePacks.flatMap(p=>p.files)].map(url));
 const root=new URL(SCOPE).pathname, index=new URL(url('index.html')).pathname;
