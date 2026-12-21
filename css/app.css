@@ -163,3 +163,66 @@ button.palace-hotspot.visited.core>span{color:#204e36}
 .v52-kind.context,.v52-kind.form,.v52-kind.historic{background:#f2eadb;color:#755423}
 .v52-photo-note{padding:10px 12px;background:#fbf5e8;border-radius:7px;font-size:13px;color:#654e29}
 .v52-observe{line-height:1.65}
+
+/* V53: concise, on-site reading and evidence prompts. */
+.v53-field-label{color:#48675d;font-size:12px;font-weight:750;margin:10px 0 3px}
+.point-focus .v52-observe{margin:0 0 12px;font-size:15px}
+.v53-cue{margin:3px 0 0!important;color:#304e45;font-size:13px!important;line-height:1.55;background:#eef4ee;border-radius:6px;padding:7px 9px;align-self:stretch}
+.v53-cue span{font-weight:750;color:#275b47;margin-right:4px}
+.v53-story,.v53-think{margin:15px 0 10px;padding:12px 13px;border:1px solid #dce7df;border-radius:10px;background:#f9fcf9}
+.v53-story h3,.v53-think h3{margin:0 0 6px;color:#284c40;font-size:15px;line-height:1.4}
+.v53-story p,.v53-think p{margin:0;font-size:14px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+.v53-think{background:#faf7f0;border-color:#e8e0d0}
+.v53-think h3{color:#72572d}
+.v53-hint{margin:9px 0 0;padding:7px 0 0;border-top:1px solid #e3d9c5}
+.v53-hint summary{cursor:pointer;color:#6e532a;font-weight:700;font-size:13px;padding:5px 0;min-height:28px}
+.v53-hint p{margin:5px 0 0;font-size:13px;color:#5f4e36}
+@media(max-width:400px){.v53-story,.v53-think{padding:11px}.v53-cue{font-size:12.5px!important}}
+
+/* V55: illustrated Insadong guide; interactive labels align with the landmark art. */
+.insadong-illustrated button.palace-hotspot>span{font-size:clamp(11px,3vw,17px);padding:4px 3px;line-height:1.12;letter-spacing:-.035em}
+.insadong-illustrated button.palace-hotspot.long-label>span{font-size:clamp(10px,2.7vw,14px)}
+.scale-large .insadong-illustrated button.palace-hotspot>span,.scale-detail .insadong-illustrated button.palace-hotspot>span{font-size:16px}
+.insa-route{margin:12px 0 0;border:1px solid #c8d4c9;border-radius:12px;padding:12px;background:#f7f9f4}
+.insa-route summary{font-weight:800;color:#244b3e;cursor:pointer}
+.insa-route p{font-size:.84rem;color:#52665b;line-height:1.6}
+
+/* V58: preserve full fit and mobile-friendly labels. */
+.scale-fit .palace-map-stage{min-width:0;width:100%}
+.prison-illustrated button.palace-hotspot>span{font-size:clamp(11px,3.2vw,16px);padding:4px 3px}
+.scale-large .prison-illustrated button.palace-hotspot>span,.scale-detail .prison-illustrated button.palace-hotspot>span{font-size:17px}
+.v58-official-map{margin:10px 0;padding:9px 10px;border:1px solid #cad5c8;border-radius:9px;background:#faf7ed}.v58-official-map img{width:100%;height:auto;display:block;border-radius:5px}
+@media(max-width:390px){.palace-hotspot.long-label>span{font-size:11px;line-height:1.1;padding:3px 2px}.insadong-illustrated button.palace-hotspot>span{font-size:11px;padding:3px 2px}}
+
+/* V59 watercolor and complete stop map: distinct modes, no false location claims. */
+.v59-map-style{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;background:#eaece2;border:1px solid #d8ded1;border-radius:12px;margin:8px 0}
+.v59-map-style button{min-height:44px;line-height:1.2;font-size:14px;border:0;border-radius:8px;background:transparent;color:#34534a;padding:7px 4px}
+.v59-map-style button[aria-pressed=true]{background:#28594f;color:#fff}
+.v59-map-note{font-size:13px;line-height:1.55;color:#465c51;margin:8px 2px 11px}
+.v59-map-note button{display:inline;min-height:0;padding:2px 1px;background:transparent;color:#28594f;text-decoration:underline;font-size:inherit;font-weight:800;border:0;box-shadow:none}
+.v59-art-stage{background:#f6efe1}
+button.v59-pin{position:absolute;z-index:2;width:44px;height:44px;min-width:44px;min-height:44px;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;display:flex;justify-content:center;align-items:center;box-shadow:none;border-radius:8px;touch-action:manipulation}
+button.v59-pin span{white-space:nowrap;font-size:clamp(11px,3vw,16px);line-height:1.15;background:#fffdf2;border:1px solid #3a6d55;color:#264b3b;padding:4px 6px;border-radius:7px;font-weight:800;box-shadow:0 1px 4px #25362740;pointer-events:none;letter-spacing:-.025em}
+button.v59-pin.printed span{display:grid;place-items:center;width:20px;height:20px;font-size:15px;padding:0;border:1.5px solid white;background:#28594f;color:white;border-radius:100%}
+button.v59-pin.visited span{background:#d4efd9;color:#245b37;border-color:#397b49}
+button.v59-pin:focus-visible{outline:3px solid #ad7833;background:#fff5dc55}
+.scale-large button.v59-pin span,.scale-detail button.v59-pin span{font-size:16px}
+.scale-large button.v59-pin.printed span,.scale-detail button.v59-pin.printed span{width:26px;height:26px;font-size:20px}
+.v59-art-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#5a6c60;font-size:12px;margin:7px 1px 12px}
+.v59-art-caption a{color:#315c4c;text-decoration:underline}
+@media(max-width:360px){.v59-map-style button{font-size:13px}.v59-map-style,.v59-map-note,.v59-art-caption{margin-left:4px;margin-right:4px}}
+button.v59-pin:not(.printed){width:max-content}
+/* V60 readiness and recovery controls. */
+.continue-course{display:block;width:100%;min-height:46px;margin-top:10px;font-weight:750;background:#28594f;color:#fff}
+.offline-card{padding:14px;background:#f9fbf4;border:1px solid #cedbd1;border-radius:14px}
+.offline-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.offline-head h3{font-size:17px;margin:0}.offline-badge{font-size:12px;color:#42594d;background:#e9eee7;border-radius:12px;padding:4px 8px;font-weight:700}
+.offline-badge.ready{background:#d5eddb;color:#24593a}.offline-text{font-size:14px;line-height:1.55;color:#344944;margin:8px 0}
+.offline-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.offline-actions button{min-height:44px;white-space:normal;text-align:center;font-size:14px;flex:1}
+.offline-actions button:disabled{opacity:.7;cursor:default}.offline-card progress{display:block;width:100%;height:10px;accent-color:#28594f}
+.offline-card .note{font-size:12px;color:#53675d}.offline-card #offlineUpdate{min-height:44px}
+.map-load-failed .palace-hotspot,.map-load-failed .v59-pin{visibility:hidden}
+.map-load-failed{min-height:95px;aspect-ratio:auto!important;height:95px;background:#f0eee5}
+.map-image-retry{display:flex;flex-direction:column;gap:6px;padding:10px;background:#f8f5ee;color:#43564e;border-radius:8px;margin:6px 0;font-size:13px}
+.map-image-retry button{min-height:44px}
+img[data-failed="1"]{object-fit:contain;background:#eceee8}
