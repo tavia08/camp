@@ -39,14 +39,15 @@ function discoveryLabel(p){return p[3]==='core'?'핵심':p[3]==='conditional'?'�
 // V52. Explicitly audited photographs; never substitute an unrelated building picture.
 const pointVisualKind={detail:'관찰 대상 사진',context:'장소 참고 사진',historic:'옛 기록·자료',form:'형태 참고 사진',illustration:'공식 안내 삽화'};
 function pointPhotos(id){
- const book=(bookPoints[id]||[]).map(([label,path,page,kind])=>({label,path,page,kind,origin:path.includes('/prison-guide/')?'leaflet':path.includes('/war-guide/')?'war-leaflet':'book'}));
+ const book=(bookPoints[id]||[]).map(([label,path,page,kind])=>({label,path,page,kind,origin:koglPhotoSources[path]?'kogl':path.includes('/prison-guide/')?'leaflet':path.includes('/war-guide/')?'war-leaflet':'book'}));
  const reused=(pointPhotoRefs[id]||[]).map(([path,kind,label])=>{const pic=Object.values(photoData).flat().find(row=>row[1]===path);return {label,path,kind,pic,origin:'existing'}});
  // Lead with a direct observation; otherwise the audited place reference comes first.
- return [...book,...reused].sort((a,b)=>(a.kind==='detail'?0:1)-(b.kind==='detail'?0:1));
+ const ordered=id==='g-throne'?[...reused,...book]:[...book,...reused];
+ return ordered.sort((a,b)=>(a.kind==='detail'?0:1)-(b.kind==='detail'?0:1));
 }
 function pointPhotoFigure(v,guide){
  const src=thumbnails[v.path]||v.path;
- const credit=v.origin==='book'?'책 속 참고 사진 · '+v.page+'쪽 · 2005년 출판 자료 · <a href="credits.html#book-points" target="_blank" rel="noopener">출처</a>':v.origin==='leaflet'?'역사관 공식 리플렛 · 2쪽 · <a href="credits.html#prison-guide" target="_blank" rel="noopener">출처</a>':v.origin==='war-leaflet'?'전쟁기념관 공식 리플렛 · '+v.page+'면 · <a href="credits.html#war-leaflet" target="_blank" rel="noopener">출처</a>':v.pic?creditLink(v.pic):'';
+ const credit=koglPhotoSources[v.path]?koglCreditLink(v.path):v.origin==='book'?'책 속 참고 사진 · '+v.page+'쪽 · 2005년 출판 자료 · <a href="credits.html#book-points" target="_blank" rel="noopener">출처</a>':v.origin==='leaflet'?'역사관 공식 리플렛 · 2쪽 · <a href="credits.html#prison-guide" target="_blank" rel="noopener">출처</a>':v.origin==='war-leaflet'?'전쟁기념관 공식 리플렛 · '+v.page+'면 · <a href="credits.html#war-leaflet" target="_blank" rel="noopener">출처</a>':v.pic?creditLink(v.pic):'';
  return `<figure class="dn-figure v52-visual"><button class="photo-zoom" type="button" aria-label="${escPhoto(v.label)} 사진 확대" onclick="showPhoto(this.querySelector('img'))"><img src="${src}" data-full="${v.path}" alt="${escPhoto(v.label)}" loading="lazy" decoding="async"></button><figcaption><span class="v52-kind ${v.kind}">${pointVisualKind[v.kind]||'참고 사진'}</span><strong>${escPhoto(v.label)}</strong>${guide?.cue?.[v.path]?`<p class="v53-cue"><span>${v.kind==='illustration'?'그림 단서':'사진 단서'}</span> ${escPhoto(guide.cue[v.path])}</p>`: ''}<small>${credit}</small></figcaption></figure>`;
 }
 // V53: photo evidence, historical meaning and an optional thinking prompt.
